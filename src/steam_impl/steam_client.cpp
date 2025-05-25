@@ -1,6 +1,6 @@
 #include <steam_impl/steam_client.hpp>
 #include <steam_impl/steam_impl.hpp>
-#include <koalabox/logger.hpp>
+#include <pandorasbox/logger.hpp>
 
 namespace steam_client {
 

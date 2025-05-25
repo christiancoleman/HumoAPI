@@ -1,26 +1,26 @@
 #include <humo_api/config.hpp>
 #include <core/paths.hpp>
-#include <koalabox/util.hpp>
-#include <koalabox/io.hpp>
-#include <koalabox/logger.hpp>
+#include <pandorasbox/util.hpp>
+#include <pandorasbox/io.hpp>
+#include <pandorasbox/logger.hpp>
 
 namespace humo_api::config {
     Config instance; // NOLINT(cert-err58-cpp)
 
-    // TODO: Refactor to Koalabox
+    // TODO: Refactor to Pandorasbox
     void init_config() {
         const auto path = paths::get_config_path();
 
         if (exists(path)) {
             try {
-                const auto config_str = koalabox::io::read_file(path);
+                const auto config_str = pandorasbox::io::read_file(path);
 
                 instance = Json::parse(config_str).get<Config>();
 
                 LOG_DEBUG("Parsed config:\n{}", Json(instance).dump(2))
             } catch (const Exception& e) {
                 const auto message = fmt::format("Error parsing config file: {}", e.what());
-                koalabox::util::error_box("humoAPI Error", message);
+                pandorasbox::util::error_box("humoAPI Error", message);
             }
         }
     }

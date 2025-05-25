@@ -2,8 +2,8 @@
 #include <steam_impl/steam_impl.hpp>
 #include <common/app_cache.hpp>
 #include <humo_api/config.hpp>
-#include <koalabox/logger.hpp>
-#include <koalabox/util.hpp>
+#include <pandorasbox/logger.hpp>
+#include <pandorasbox/util.hpp>
 #include <core/types.hpp>
 #include <core/api.hpp>
 

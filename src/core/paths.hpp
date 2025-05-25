@@ -1,6 +1,6 @@
 #pragma once
 
-#include <koalabox/core.hpp>
+#include <pandorasbox/core.hpp>
 
 namespace paths {
 

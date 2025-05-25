@@ -4,9 +4,9 @@
 #include <store_mode/store_api.hpp>
 #include <humo_api/config.hpp>
 #include <build_config.h>
-#include <koalabox/dll_monitor.hpp>
-#include <koalabox/logger.hpp>
-#include <koalabox/ipc.hpp>
+#include <pandorasbox/dll_monitor.hpp>
+#include <pandorasbox/logger.hpp>
+#include <pandorasbox/ipc.hpp>
 #include <common/steamclient_exports.hpp>
 
 namespace store {
@@ -87,7 +87,7 @@ namespace store {
     void init_store_mode() {
         init_store_config();
 
-        koalabox::dll_monitor::init_listener(
+        pandorasbox::dll_monitor::init_listener(
             {VSTDLIB_DLL, STEAMCLIENT_DLL}, [](const HMODULE& module_handle, const String& name) {
                 try {
                     if (name < equals > VSTDLIB_DLL) {
@@ -107,7 +107,7 @@ namespace store {
                     }
 
                     if (globals::vstdlib_module != nullptr && globals::steamclient_module != nullptr) {
-                        koalabox::dll_monitor::shutdown_listener();
+                        pandorasbox::dll_monitor::shutdown_listener();
                     }
                 } catch (const Exception& ex) {
                     LOG_ERROR(
@@ -119,8 +119,8 @@ namespace store {
         );
 
         NEW_THREAD({
-            koalabox::ipc::init_pipe_server("humoapi.store.steam", [](const koalabox::ipc::Request& request) {
-                koalabox::ipc::Response response;
+            pandorasbox::ipc::init_pipe_server("humoapi.store.steam", [](const pandorasbox::ipc::Request& request) {
+                pandorasbox::ipc::Response response;
 
                 if (request.name < equals > "config::reload") {
                     humo_api::config::ReloadConfig();

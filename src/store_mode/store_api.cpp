@@ -1,5 +1,5 @@
 #include <store_mode/store_api.hpp>
-#include <koalabox/http_client.hpp>
+#include <pandorasbox/http_client.hpp>
 
 namespace store::api {
 
@@ -7,7 +7,7 @@ namespace store::api {
         try {
             const String url =
                 "https://raw.githubusercontent.com/acidicoala/public-entitlements/main/steam/v2/store_config.json";
-            const auto kg_config_json = koalabox::http_client::get_json(url);
+            const auto kg_config_json = pandorasbox::http_client::get_json(url);
 
             return kg_config_json.get<StoreConfig>();
         } catch (const Exception& e) {

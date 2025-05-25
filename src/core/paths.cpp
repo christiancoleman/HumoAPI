@@ -1,12 +1,12 @@
 #include <core/paths.hpp>
 #include <core/globals.hpp>
-#include <koalabox/loader.hpp>
+#include <pandorasbox/loader.hpp>
 
-// TODO: Refactor to KoalaBox
+// TODO: Refactor to PandorasBox
 namespace paths {
 
     Path get_self_path() {
-        static const auto path = koalabox::loader::get_module_dir(globals::humoapi_handle);
+        static const auto path = pandorasbox::loader::get_module_dir(globals::humoapi_handle);
         return path;
     }
 

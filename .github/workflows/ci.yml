@@ -4,7 +4,7 @@ on: push
 jobs:
   ci:
     name: CI
-    uses: acidicoala/KoalaBox/.github/workflows/build-and-package.yml@acac7a4450414784f441dc55c52758f550f182ab
+    uses: acidicoala/PandorasBox/.github/workflows/build-and-package.yml@acac7a4450414784f441dc55c52758f550f182ab
     permissions:
       contents: write
     with:

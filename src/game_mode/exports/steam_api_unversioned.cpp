@@ -1,7 +1,7 @@
 #include <steam_impl/steam_client.hpp>
-#include <koalabox/logger.hpp>
-#include <koalabox/win_util.hpp>
-#include <koalabox/util.hpp>
+#include <pandorasbox/logger.hpp>
+#include <pandorasbox/win_util.hpp>
+#include <pandorasbox/util.hpp>
 #include <regex>
 
 /**
@@ -13,7 +13,7 @@ String get_versioned_interface(const String& version_prefix, const String& fallb
 
     if (not version_map.contains(version_prefix)) {
         try {
-            const String rdata = koalabox::win_util::get_pe_section_data_or_throw(globals::steamapi_module, ".rdata");
+            const String rdata = pandorasbox::win_util::get_pe_section_data_or_throw(globals::steamapi_module, ".rdata");
 
             const std::regex regex(version_prefix + "\\d{3}");
             std::smatch match;
@@ -22,7 +22,7 @@ String get_versioned_interface(const String& version_prefix, const String& fallb
                 return version_map[version_prefix];
             }
 
-            throw koalabox::util::exception("No match found for '{}'", version_prefix);
+            throw pandorasbox::util::exception("No match found for '{}'", version_prefix);
         } catch (const Exception& ex) {
             LOG_ERROR(
                 "Failed to get versioned interface: {}."

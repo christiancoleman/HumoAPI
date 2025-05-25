@@ -2,9 +2,9 @@ cmake_minimum_required(VERSION 3.24)
 
 project(HumoAPI VERSION 1.0.0)
 
-include(KoalaBox/cmake/KoalaBox.cmake)
+include(PandorasBox/cmake/PandorasBox.cmake)
 
-add_subdirectory(KoalaBox EXCLUDE_FROM_ALL)
+add_subdirectory(PandorasBox EXCLUDE_FROM_ALL)
 
 set_32_and_64(STEAMAPI_DLL steam_api)
 set_32_and_64(STEAMCLIENT_DLL steamclient)
@@ -101,4 +101,4 @@ configure_output_name(${STEAMAPI_DLL})
 
 configure_include_directories()
 
-target_link_libraries(HumoAPI PRIVATE KoalaBox)
+target_link_libraries(HumoAPI PRIVATE PandorasBox)

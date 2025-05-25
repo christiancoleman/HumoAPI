@@ -63,7 +63,7 @@ HumoAPI supports 2 main modes of installation: *Store* mode and *Game* mode, whi
 === 🛍️ Store mode
 
 NOTE: It is worth noting that the following instructions describe a _manual_ installation method.
-You can benefit from _automatic_ installation and GUI configuration by using https://github.com/acidicoala/Koalageddon2#readme[Koalageddon v2].
+You can benefit from _automatic_ installation and GUI configuration by using https://github.com/acidicoala/Pandorasgeddon2#readme[Pandorasgeddon v2].
 
 In this installation mode, HumoAPI is loaded into the Steam process, which makes it able to affect all Steam games.
 
@@ -312,7 +312,7 @@ For example:
 
 == 📚 Open-Source libraries
 
-This project makes use of the open source projects specified in the https://github.com/acidicoala/KoalaBox#-open-source-libraries[KoalaBox Readme]
+This project makes use of the open source projects specified in the https://github.com/acidicoala/PandorasBox#-open-source-libraries[PandorasBox Readme]
 
 == 📄 License
 

@@ -1,6 +1,6 @@
 #include <steam_impl/steam_inventory.hpp>
 #include <humo_api/config.hpp>
-#include <koalabox/logger.hpp>
+#include <pandorasbox/logger.hpp>
 
 namespace steam_inventory {
 

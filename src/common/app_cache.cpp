@@ -1,13 +1,13 @@
 #include <common/app_cache.hpp>
 #include <core/paths.hpp>
-#include <koalabox/cache.hpp>
-#include <koalabox/logger.hpp>
+#include <pandorasbox/cache.hpp>
+#include <pandorasbox/logger.hpp>
 
 constexpr auto KEY_APPS = "apps";
 
 AppDlcNameMap get_cached_apps() noexcept {
     try {
-        return koalabox::cache::get(KEY_APPS).get<AppDlcNameMap>();
+        return pandorasbox::cache::get(KEY_APPS).get<AppDlcNameMap>();
     } catch (const Exception& e) {
         LOG_WARN("Failed to get cached apps: {}", e.what())
         return {};
@@ -38,7 +38,7 @@ namespace humo_api::app_cache {
 
             apps[std::to_string(app_id)] = App{.dlcs=DLC::get_dlc_map_from_vector(dlcs)};
 
-            return koalabox::cache::put(KEY_APPS, Json(apps));
+            return pandorasbox::cache::put(KEY_APPS, Json(apps));
         } catch (const Exception& e) {
             LOG_ERROR("Error saving DLCs to disk cache: {}", e.what())
 

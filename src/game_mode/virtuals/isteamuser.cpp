@@ -1,7 +1,7 @@
 #include <game_mode/virtuals/steam_api_virtuals.hpp>
 #include <steam_impl/steam_user.hpp>
 #include <steam_impl/steam_impl.hpp>
-#include <koalabox/logger.hpp>
+#include <pandorasbox/logger.hpp>
 
 VIRTUAL(EUserHasLicenseForAppResult) ISteamUser_UserHasLicenseForApp(PARAMS(CSteamID steamID, AppId_t dlc_id)) {
     try {

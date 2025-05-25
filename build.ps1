@@ -3,6 +3,6 @@
 
 Set-Location (Get-Item $PSScriptRoot)
 
-. ./KoalaBox/build.ps1 HumoAPI @args
+. ./PandorasBox/build.ps1 HumoAPI @args
 
 Build-Project

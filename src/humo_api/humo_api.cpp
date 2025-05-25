@@ -4,13 +4,13 @@
 #include <core/globals.hpp>
 #include <core/paths.hpp>
 #include <common/steamclient_exports.hpp>
-#include <koalabox/globals.hpp>
-#include <koalabox/dll_monitor.hpp>
-#include <koalabox/logger.hpp>
-#include <koalabox/hook.hpp>
-#include <koalabox/loader.hpp>
-#include <koalabox/win_util.hpp>
-#include <koalabox/util.hpp>
+#include <pandorasbox/globals.hpp>
+#include <pandorasbox/dll_monitor.hpp>
+#include <pandorasbox/logger.hpp>
+#include <pandorasbox/hook.hpp>
+#include <pandorasbox/loader.hpp>
+#include <pandorasbox/win_util.hpp>
+#include <pandorasbox/util.hpp>
 
 #if COMPILE_STORE_MODE
 #include <store_mode/store.hpp>
@@ -37,19 +37,19 @@
 void init_proxy_mode() {
     LOG_INFO("🔀 Detected proxy mode")
 
-    globals::steamapi_module = koalabox::loader::load_original_library(paths::get_self_path(), STEAMAPI_DLL);
+    globals::steamapi_module = pandorasbox::loader::load_original_library(paths::get_self_path(), STEAMAPI_DLL);
 }
 
 void init_hook_mode() {
     LOG_INFO("🪝 Detected hook mode")
 
-    koalabox::dll_monitor::init_listener(
+    pandorasbox::dll_monitor::init_listener(
         STEAMCLIENT_DLL, [](const HMODULE& library) {
             globals::steamclient_module = library;
 
             DETOUR_STEAMCLIENT(CreateInterface)
 
-            koalabox::dll_monitor::shutdown_listener();
+            pandorasbox::dll_monitor::shutdown_listener();
         }
     );
 }
@@ -62,8 +62,8 @@ bool is_valve_steam(const String& exe_name) noexcept {
 
         // Verify that it's steam from valve, and not some other executable coincidentally named steam
 
-        const HMODULE steam_handle = koalabox::win_util::get_module_handle_or_throw(nullptr);
-        const auto manifest = koalabox::win_util::get_module_manifest(steam_handle);
+        const HMODULE steam_handle = pandorasbox::win_util::get_module_handle_or_throw(nullptr);
+        const auto manifest = pandorasbox::win_util::get_module_manifest(steam_handle);
 
         // Steam.exe manifest is expected to contain this string
         return manifest < contains > "valvesoftware.steam.steam";
@@ -80,27 +80,27 @@ namespace humo_api {
         try {
             DisableThreadLibraryCalls(module_handle);
 
-            koalabox::globals::init_globals(module_handle, PROJECT_NAME);
+            pandorasbox::globals::init_globals(module_handle, PROJECT_NAME);
 
             globals::humoapi_handle = module_handle;
 
             config::init_config();
 
             if (config::instance.logging) {
-                koalabox::logger::init_file_logger(paths::get_log_path());
+                pandorasbox::logger::init_file_logger(paths::get_log_path());
             }
 
             // This kind of timestamp is reliable only for CI builds, as it will reflect the compilation
             // time stamp only when this file gets recompiled.
             LOG_INFO("🐨 {} v{} | Compiled at '{}'", PROJECT_NAME, PROJECT_VERSION, __TIMESTAMP__)
 
-            const auto exe_path = Path(koalabox::win_util::get_module_file_name_or_throw(nullptr));
+            const auto exe_path = Path(pandorasbox::win_util::get_module_file_name_or_throw(nullptr));
             const auto exe_name = exe_path.filename().string();
 
             LOG_DEBUG("Process name: '{}' [{}-bit]", exe_name, BITNESS)
 
-            if (koalabox::hook::is_hook_mode(globals::humoapi_handle, STEAMAPI_DLL)) {
-                koalabox::hook::init(true);
+            if (pandorasbox::hook::is_hook_mode(globals::humoapi_handle, STEAMAPI_DLL)) {
+                pandorasbox::hook::init(true);
 
                 if (is_valve_steam(exe_name)) {
 #if COMPILE_STORE_MODE
@@ -116,14 +116,14 @@ namespace humo_api {
 
             LOG_INFO("🚀 Initialization complete")
         } catch (const Exception& ex) {
-            koalabox::util::panic(fmt::format("Initialization error: {}", ex.what()));
+            pandorasbox::util::panic(fmt::format("Initialization error: {}", ex.what()));
         }
     }
 
     void shutdown() {
         try {
             if (globals::steamapi_module != nullptr) {
-                koalabox::win_util::free_library(globals::steamapi_module);
+                pandorasbox::win_util::free_library(globals::steamapi_module);
             }
 
             LOG_INFO("💀 Shutdown complete")

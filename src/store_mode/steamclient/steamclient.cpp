@@ -1,14 +1,14 @@
 #include <store_mode/steamclient/steamclient.hpp>
 #include <store_mode/store.hpp>
-#include <koalabox/hook.hpp>
-#include <koalabox/logger.hpp>
-#include <koalabox/util.hpp>
+#include <pandorasbox/hook.hpp>
+#include <pandorasbox/logger.hpp>
+#include <pandorasbox/util.hpp>
 
 #include <Zydis/Zydis.h>
 #include <Zydis/DecoderTypes.h>
 
 namespace store::steamclient {
-    using namespace koalabox;
+    using namespace pandorasbox;
 
     Map<String, void*> interface_name_to_address_map; // NOLINT(cert-err58-cpp)
 

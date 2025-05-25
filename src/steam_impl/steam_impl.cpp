@@ -3,9 +3,9 @@
 #include <game_mode/virtuals/steam_api_virtuals.hpp>
 #include <common/steamclient_exports.hpp>
 #include <build_config.h>
-#include <koalabox/util.hpp>
-#include <koalabox/win_util.hpp>
-#include <koalabox/logger.hpp>
+#include <pandorasbox/util.hpp>
+#include <pandorasbox/win_util.hpp>
+#include <pandorasbox/logger.hpp>
 #include <polyhook2/Misc.hpp>
 
 #if COMPILE_STORE_MODE
@@ -107,7 +107,7 @@ namespace steam_impl {
 
             return version_number;
         } catch (const std::exception& ex) {
-            koalabox::util::panic("Failed to extract version number from: '{}'", version_string);
+            pandorasbox::util::panic("Failed to extract version number from: '{}'", version_string);
         }
     }
 
@@ -120,11 +120,11 @@ namespace steam_impl {
             }
         }
 
-        koalabox::util::panic("Invalid interface version ({}) for function {}", interface_version, function_name);
+        pandorasbox::util::panic("Invalid interface version ({}) for function {}", interface_version, function_name);
     }
 
 #define HOOK_VIRTUALS(MAP, FUNC) \
-    koalabox::hook::swap_virtual_func( \
+    pandorasbox::hook::swap_virtual_func( \
         interface,      \
         #FUNC, \
         get_ordinal(MAP, #FUNC, version_number), \
@@ -207,14 +207,14 @@ namespace steam_impl {
     }
 
     HSteamPipe get_steam_pipe_or_throw() {
-        const auto& steam_api_module = koalabox::win_util::get_module_handle_or_throw(STEAMAPI_DLL);
+        const auto& steam_api_module = pandorasbox::win_util::get_module_handle_or_throw(STEAMAPI_DLL);
         void* GetHSteamPipe_address;
         try {
-            GetHSteamPipe_address = (void*) koalabox::win_util::get_proc_address_or_throw(
+            GetHSteamPipe_address = (void*) pandorasbox::win_util::get_proc_address_or_throw(
                 steam_api_module, "SteamAPI_GetHSteamPipe"
             );
         } catch (const Exception& ex) {
-            GetHSteamPipe_address = (void*) koalabox::win_util::get_proc_address_or_throw(
+            GetHSteamPipe_address = (void*) pandorasbox::win_util::get_proc_address_or_throw(
                 steam_api_module, "GetHSteamPipe"
             );
         }
@@ -243,8 +243,8 @@ namespace steam_impl {
 
     AppId_t get_app_id_or_throw() {
         // Get CreateInterface
-        const auto& steam_client_module = koalabox::win_util::get_module_handle_or_throw(STEAMCLIENT_DLL);
-        auto* CreateInterface_address = (void*) koalabox::win_util::get_proc_address_or_throw(
+        const auto& steam_client_module = pandorasbox::win_util::get_module_handle_or_throw(STEAMCLIENT_DLL);
+        auto* CreateInterface_address = (void*) pandorasbox::win_util::get_proc_address_or_throw(
             steam_client_module, "CreateInterface"
         );
         auto* CreateInterface_o = PLH::FnCast(CreateInterface_address, CreateInterface);
@@ -253,7 +253,7 @@ namespace steam_impl {
         int result;
         auto* i_steam_client = CreateInterface_o("SteamClient006", &result);
         if (i_steam_client == nullptr) {
-            throw koalabox::util::exception("Failed to obtain SteamClient006 interface. Result: {}", result);
+            throw pandorasbox::util::exception("Failed to obtain SteamClient006 interface. Result: {}", result);
         }
 
         // Get GetISteamUtils

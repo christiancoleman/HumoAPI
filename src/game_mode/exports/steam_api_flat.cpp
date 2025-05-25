@@ -3,7 +3,7 @@
 #include <steam_impl/steam_inventory.hpp>
 #include <steam_impl/steam_user.hpp>
 #include <steam_impl/steam_impl.hpp>
-#include <koalabox/logger.hpp>
+#include <pandorasbox/logger.hpp>
 
 // ISteamApps
 
