@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.24)
 
-project(SmokeAPI VERSION 2.0.5)
+project(HumoAPI VERSION 1.0.0)
 
 include(KoalaBox/cmake/KoalaBox.cmake)
 
@@ -10,7 +10,7 @@ set_32_and_64(STEAMAPI_DLL steam_api)
 set_32_and_64(STEAMCLIENT_DLL steamclient)
 set_32_and_64(VSTDLIB_DLL vstdlib_s)
 
-configure_version_resource("Free DLC for everyone ʕ ᵔᴥᵔʔ")
+configure_version_resource("configure_version_resource_replaced")
 
 # Setup linker exports
 
@@ -34,7 +34,7 @@ configure_linker_exports(
 configure_build_config(extra_build_config)
 
 set(
-    SMOKE_API_SOURCES
+    HUMO_API_SOURCES
     src/common/app_cache.cpp
     src/common/app_cache.hpp
     src/common/steamclient_exports.cpp
@@ -55,10 +55,10 @@ set(
     src/game_mode/virtuals/isteaminventory.cpp
     src/game_mode/virtuals/isteamuser.cpp
     src/game_mode/virtuals/steam_api_virtuals.hpp
-    src/smoke_api/config.cpp
-    src/smoke_api/config.hpp
-    src/smoke_api/smoke_api.cpp
-    src/smoke_api/smoke_api.hpp
+    src/humo_api/config.cpp
+    src/humo_api/config.hpp
+    src/humo_api/humo_api.cpp
+    src/humo_api/humo_api.hpp
     src/steam_impl/steam_apps.cpp
     src/steam_impl/steam_apps.hpp
     src/steam_impl/steam_client.cpp
@@ -76,7 +76,7 @@ set(
 # Include store_mode mode sources only in 32-bit builds
 if (CMAKE_SIZEOF_VOID_P EQUAL 4)
     set(
-        SMOKE_API_SOURCES ${SMOKE_API_SOURCES}
+        HUMO_API_SOURCES ${HUMO_API_SOURCES}
         src/store_mode/steamclient/client_app_manager.cpp
         src/store_mode/steamclient/client_apps.cpp
         src/store_mode/steamclient/client_inventory.cpp
@@ -95,10 +95,10 @@ if (CMAKE_SIZEOF_VOID_P EQUAL 4)
     )
 endif ()
 
-add_library(SmokeAPI SHARED ${SMOKE_API_SOURCES} ${VERSION_RESOURCE})
+add_library(HumoAPI SHARED ${HUMO_API_SOURCES} ${VERSION_RESOURCE})
 
 configure_output_name(${STEAMAPI_DLL})
 
 configure_include_directories()
 
-target_link_libraries(SmokeAPI PRIVATE KoalaBox)
+target_link_libraries(HumoAPI PRIVATE KoalaBox)

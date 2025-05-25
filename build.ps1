@@ -1,8 +1,8 @@
 # Usage:
-# PS ..\SmokeAPI> .\build.ps1 64 Debug
+# PS ..\HumoAPI> .\build.ps1 64 Debug
 
 Set-Location (Get-Item $PSScriptRoot)
 
-. ./KoalaBox/build.ps1 SmokeAPI @args
+. ./KoalaBox/build.ps1 HumoAPI @args
 
 Build-Project
