@@ -1,6 +1,9 @@
 #include <core/api.hpp>
 #include <pandorasbox/logger.hpp>
 #include <pandorasbox/http_client.hpp>
+#include <fstream>
+#include <sstream>
+#include <optional>
 
 namespace api {
 
@@ -21,6 +24,32 @@ namespace api {
 			return DLC::get_dlcs_from_apps(response, app_id);
 		} catch (const Json::exception& e) {
 			LOG_ERROR("Failed to fetch dlc list from GitHub: {}", e.what())
+			return std::nullopt;
+		}
+	}
+	
+	std::optional<Vector<DLC>> fetch_dlcs_from_disk(AppId_t app_id) noexcept {
+		try {
+			const char* filename = "res/external/public-entitlements/main/steam/v2/dlc.json";
+
+			// Open the JSON file
+			std::ifstream file(filename);
+			if (!file.is_open()) {
+				LOG_ERROR("Failed to open file", filename);
+				return std::nullopt;
+			}
+
+			// Read the entire file into a string
+			std::stringstream buffer;
+			buffer << file.rdbuf();
+
+			// Parse JSON
+			const auto json = Json::parse(buffer.str());
+			const auto response = json.get<AppDlcNameMap>();
+
+			return DLC::get_dlcs_from_apps(response, app_id);
+		} catch (const Json::exception& e) {
+			LOG_ERROR("Failed to parse JSON:", e.what());
 			return std::nullopt;
 		}
 	}

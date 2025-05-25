@@ -2,8 +2,8 @@
 
 namespace humo_api {
 
-    void init(HMODULE module_handle);
+	void init(HMODULE module_handle);
 
-    void shutdown();
+	void shutdown();
 
 }

@@ -1,11 +1,12 @@
 #pragma once
 
 #include <store_mode/store.hpp>
+#include <optional>
 
 namespace store::store_cache {
 
-    std::optional<StoreConfig> get_store_config();
+	std::optional<StoreConfig> get_store_config();
 
-    bool save_store_config(const StoreConfig& config);
+	bool save_store_config(const StoreConfig& config);
 
 }
