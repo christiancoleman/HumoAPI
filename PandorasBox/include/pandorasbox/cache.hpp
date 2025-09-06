@@ -8,8 +8,8 @@
  */
 namespace pandorasbox::cache {
 
-    PANDORASBOX_API(Json) get(const String& key, const Json& value = Json());
+	PANDORASBOX_API(Json) get(const String& key, const Json& value = Json());
 
-    PANDORASBOX_API(bool) put(const String& key, const Json& value) noexcept;
+	PANDORASBOX_API(bool) put(const String& key, const Json& value) noexcept;
 
 }

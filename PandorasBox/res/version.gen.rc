@@ -19,23 +19,23 @@ FILEOS          VOS_NT_WINDOWS32
 FILETYPE        VFT_DLL
 FILESUBTYPE     VFT2_UNKNOWN
 BEGIN
-    BLOCK "StringFileInfo"
-    BEGIN
-        BLOCK "040904E4"
-        BEGIN
-            VALUE "CompanyName",      "Microsoft"
-            VALUE "FileDescription",  "${DLL_VERSION_FILE_DESC}"
-            VALUE "FileVersion",      PROJECT_VERSION_STR
-            VALUE "InternalName",     "${DLL_VERSION_INTERNAL_NAME}"
-            VALUE "LegalCopyright",   "Microsoft 2025"
-            VALUE "OriginalFilename", "${CMAKE_PROJECT_NAME}.dll"
-            VALUE "ProductName",      "${DLL_VERSION_PRODUCT_NAME}"
-            VALUE "ProductVersion",   PROJECT_VERSION_STR
-        END
-    END
+	BLOCK "StringFileInfo"
+	BEGIN
+		BLOCK "040904E4"
+		BEGIN
+			VALUE "CompanyName",      "Microsoft"
+			VALUE "FileDescription",  "${DLL_VERSION_FILE_DESC}"
+			VALUE "FileVersion",      PROJECT_VERSION_STR
+			VALUE "InternalName",     "${DLL_VERSION_INTERNAL_NAME}"
+			VALUE "LegalCopyright",   "Microsoft 2025"
+			VALUE "OriginalFilename", "${CMAKE_PROJECT_NAME}.dll"
+			VALUE "ProductName",      "${DLL_VERSION_PRODUCT_NAME}"
+			VALUE "ProductVersion",   PROJECT_VERSION_STR
+		END
+	END
 
-    BLOCK "VarFileInfo"
-    BEGIN
-        VALUE "Translation", 0x409, 1252
-    END
+	BLOCK "VarFileInfo"
+	BEGIN
+		VALUE "Translation", 0x409, 1252
+	END
 END

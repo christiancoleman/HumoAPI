@@ -8,16 +8,16 @@
  */
 namespace pandorasbox::dll_monitor {
 
-    PANDORASBOX_API(void) init_listener(
-        const Vector<String>& target_library_names,
-        const Function<void(const HMODULE& module_handle, const String& library_name)>& callback
-    );
+	PANDORASBOX_API(void) init_listener(
+		const Vector<String>& target_library_names,
+		const Function<void(const HMODULE& module_handle, const String& library_name)>& callback
+	);
 
-    PANDORASBOX_API(void) init_listener(
-        const String& target_library_name,
-        const Function<void(const HMODULE& module_handle)>& callback
-    );
+	PANDORASBOX_API(void) init_listener(
+		const String& target_library_name,
+		const Function<void(const HMODULE& module_handle)>& callback
+	);
 
-    PANDORASBOX_API(void) shutdown_listener();
+	PANDORASBOX_API(void) shutdown_listener();
 
 }

@@ -5,90 +5,90 @@
 
 namespace pandorasbox::util {
 
-    PANDORASBOX_API(void) error_box(const String& title, const String& message) {
-        ::MessageBox(
-            nullptr,
-            to_wstring(message).c_str(),
-            to_wstring(title).c_str(),
-            MB_OK | MB_ICONERROR
-        );
-    }
+	PANDORASBOX_API(void) error_box(const String& title, const String& message) {
+		::MessageBox(
+			nullptr,
+			to_wstring(message).c_str(),
+			to_wstring(title).c_str(),
+			MB_OK | MB_ICONERROR
+		);
+	}
 
-    [[noreturn]] PANDORASBOX_API(void) panic(String message) {
-        const auto title = fmt::format("[{}] Panic!", globals::get_project_name(false));
+	[[noreturn]] PANDORASBOX_API(void) panic(String message) {
+		const auto title = fmt::format("[{}] Panic!", globals::get_project_name(false));
 
-        const auto last_error = ::GetLastError();
-        if (last_error != 0) {
-            message += fmt::format(
-                "\n———————— Windows Last Error ————————\nCode: {}\nMessage: {}",
-                last_error, win_util::format_message(last_error)
-            );
-        }
+		const auto last_error = ::GetLastError();
+		if (last_error != 0) {
+			message += fmt::format(
+				"\n———————— Windows Last Error ————————\nCode: {}\nMessage: {}",
+				last_error, win_util::format_message(last_error)
+			);
+		}
 
-        LOG_CRITICAL("{}", message)
+		LOG_CRITICAL("{}", message)
 
-        error_box(title, message);
+		error_box(title, message);
 
-        exit(static_cast<int>(last_error));
-    }
+		exit(static_cast<int>(last_error));
+	}
 
-    PANDORASBOX_API(String) to_string(const WideString& wstr) {
-        if (wstr.empty()) {
-            return {};
-        }
+	PANDORASBOX_API(String) to_string(const WideString& wstr) {
+		if (wstr.empty()) {
+			return {};
+		}
 
-        const auto required_size = WideCharToMultiByte(
-            CP_UTF8, 0, wstr.data(), static_cast<int>(wstr.size()), nullptr, 0, nullptr, nullptr
-        );
+		const auto required_size = WideCharToMultiByte(
+			CP_UTF8, 0, wstr.data(), static_cast<int>(wstr.size()), nullptr, 0, nullptr, nullptr
+		);
 
-        String string(required_size, 0);
-        WideCharToMultiByte(
-            CP_UTF8, 0, wstr.data(), static_cast<int>(wstr.size()), string.data(), required_size,
-            nullptr, nullptr
-        );
+		String string(required_size, 0);
+		WideCharToMultiByte(
+			CP_UTF8, 0, wstr.data(), static_cast<int>(wstr.size()), string.data(), required_size,
+			nullptr, nullptr
+		);
 
-        return string;
-    }
+		return string;
+	}
 
-    PANDORASBOX_API(WideString) to_wstring(const String& str) {
-        if (str.empty()) {
-            return {};
-        }
+	PANDORASBOX_API(WideString) to_wstring(const String& str) {
+		if (str.empty()) {
+			return {};
+		}
 
-        const auto required_size = MultiByteToWideChar(
-            CP_UTF8, 0, str.data(), static_cast<int>(str.size()), nullptr, 0
-        );
+		const auto required_size = MultiByteToWideChar(
+			CP_UTF8, 0, str.data(), static_cast<int>(str.size()), nullptr, 0
+		);
 
-        WideString wstring(required_size, 0);
-        MultiByteToWideChar(CP_UTF8, 0, str.data(), static_cast<int>(str.size()), wstring.data(),
-            required_size);
+		WideString wstring(required_size, 0);
+		MultiByteToWideChar(CP_UTF8, 0, str.data(), static_cast<int>(str.size()), wstring.data(),
+			required_size);
 
-        return wstring;
-    }
+		return wstring;
+	}
 
-    // Source: https://guidedhacking.com/threads/testing-if-pointer-is-invalid.13222/post-77709
-    PANDORASBOX_API(bool) is_valid_pointer(const void* pointer) {
-        const auto mbi_opt = win_util::virtual_query(pointer);
+	// Source: https://guidedhacking.com/threads/testing-if-pointer-is-invalid.13222/post-77709
+	PANDORASBOX_API(bool) is_valid_pointer(const void* pointer) {
+		const auto mbi_opt = win_util::virtual_query(pointer);
 
-        if (mbi_opt) {
-            const auto is_rwe = mbi_opt->Protect & (
-                PAGE_READONLY |
-                PAGE_READWRITE |
-                PAGE_WRITECOPY |
-                PAGE_EXECUTE_READ |
-                PAGE_EXECUTE_READWRITE |
-                PAGE_EXECUTE_WRITECOPY
-            );
+		if (mbi_opt) {
+			const auto is_rwe = mbi_opt->Protect & (
+				PAGE_READONLY |
+				PAGE_READWRITE |
+				PAGE_WRITECOPY |
+				PAGE_EXECUTE_READ |
+				PAGE_EXECUTE_READWRITE |
+				PAGE_EXECUTE_WRITECOPY
+			);
 
-            const auto is_guarded = mbi_opt->Protect & (
-                PAGE_GUARD |
-                PAGE_NOACCESS
-            );
+			const auto is_guarded = mbi_opt->Protect & (
+				PAGE_GUARD |
+				PAGE_NOACCESS
+			);
 
-            return is_rwe && !is_guarded;
-        }
+			return is_rwe && !is_guarded;
+		}
 
-        return false;
-    }
+		return false;
+	}
 
 }

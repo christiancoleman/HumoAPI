@@ -4,11 +4,11 @@
 
 namespace steam_user {
 
-    EUserHasLicenseForAppResult UserHasLicenseForApp(
-        const String& function_name,
-        AppId_t appId,
-        AppId_t dlcId,
-        const Function<EUserHasLicenseForAppResult()>& original_function
-    );
+	EUserHasLicenseForAppResult UserHasLicenseForApp(
+		const String& function_name,
+		AppId_t appId,
+		AppId_t dlcId,
+		const Function<EUserHasLicenseForAppResult()>& original_function
+	);
 
 }

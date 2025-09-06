@@ -8,27 +8,27 @@
 
 namespace pandorasbox::config {
 
-    template<class Config>
-    PANDORASBOX_API(Config) parse(Path config_path) {
-        if (not exists(config_path)) {
-            return Config();
-        }
+	template<class Config>
+	PANDORASBOX_API(Config) parse(Path config_path) {
+		if (not exists(config_path)) {
+			return Config();
+		}
 
-        try {
-            const auto config_str = pandorasbox::io::read_file(config_path);
+		try {
+			const auto config_str = pandorasbox::io::read_file(config_path);
 
-            const auto config = Json::parse(config_str).get<Config>();
+			const auto config = Json::parse(config_str).get<Config>();
 
-            LOG_DEBUG("Parsed config:\n{}", Json(config).dump(2))
+			LOG_DEBUG("Parsed config:\n{}", Json(config).dump(2))
 
-            return config;
-        } catch (const Exception& e) {
-            util::panic("Error parsing config file: {}", e.what());
-        }
-    }
+			return config;
+		} catch (const Exception& e) {
+			util::panic("Error parsing config file: {}", e.what());
+		}
+	}
 
-    template<class Config>
-    PANDORASBOX_API(Config) parse() {
-        return parse<Config>(pandorasbox::paths::get_config_path());
-    }
+	template<class Config>
+	PANDORASBOX_API(Config) parse() {
+		return parse<Config>(pandorasbox::paths::get_config_path());
+	}
 }

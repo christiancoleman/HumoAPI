@@ -45,17 +45,17 @@
 #define VIRTUAL(TYPE) __declspec(noinline) TYPE __fastcall
 
 #define GET_ORIGINAL_HOOKED_FUNCTION(FUNC) \
-    static const auto FUNC##_o = pandorasbox::hook::get_original_hooked_function(#FUNC, FUNC);
+	static const auto FUNC##_o = pandorasbox::hook::get_original_hooked_function(#FUNC, FUNC);
 
 #define GET_ORIGINAL_FUNCTION_STEAMAPI(FUNC) \
-    static const auto FUNC##_o = pandorasbox::hook::get_original_function(globals::steamapi_module, #FUNC, FUNC);
+	static const auto FUNC##_o = pandorasbox::hook::get_original_function(globals::steamapi_module, #FUNC, FUNC);
 
 
 #define DETOUR_ADDRESS(FUNC, ADDRESS) \
-    pandorasbox::hook::detour_or_warn(ADDRESS, #FUNC, reinterpret_cast<uintptr_t>(FUNC));
+	pandorasbox::hook::detour_or_warn(ADDRESS, #FUNC, reinterpret_cast<uintptr_t>(FUNC));
 
 #define $DETOUR(FUNC, NAME, MODULE_HANDLE) \
-    pandorasbox::hook::detour_or_warn(MODULE_HANDLE, NAME, reinterpret_cast<uintptr_t>(FUNC));
+	pandorasbox::hook::detour_or_warn(MODULE_HANDLE, NAME, reinterpret_cast<uintptr_t>(FUNC));
 
 #define DETOUR_STEAMCLIENT(FUNC) $DETOUR(FUNC, #FUNC, globals::steamclient_module)
 #define DETOUR_VSTDLIB(FUNC) $DETOUR(vstdlib::FUNC, #FUNC, globals::vstdlib_module)
@@ -82,17 +82,17 @@ using CSteamID = uint64_t;
 using EResult = uint32_t;
 
 struct SteamItemDetails_t {
-    SteamItemInstanceID_t m_itemId;
-    uint32_t m_iDefinition;
-    uint16_t m_unQuantity;
-    uint16_t m_unFlags; // see ESteamItemFlags
+	SteamItemInstanceID_t m_itemId;
+	uint32_t m_iDefinition;
+	uint16_t m_unQuantity;
+	uint16_t m_unFlags; // see ESteamItemFlags
 };
 
 // results from UserHasLicenseForApp
 enum EUserHasLicenseForAppResult {
-    k_EUserHasLicenseResultHasLicense = 0,         // User has a license for specified app
-    k_EUserHasLicenseResultDoesNotHaveLicense = 1, // User does not have a license for the specified app
-    k_EUserHasLicenseResultNoAuth = 2,             // User has not been authenticated
+	k_EUserHasLicenseResultHasLicense = 0,         // User has a license for specified app
+	k_EUserHasLicenseResultDoesNotHaveLicense = 1, // User does not have a license for the specified app
+	k_EUserHasLicenseResultNoAuth = 2,             // User has not been authenticated
 };
 
 // These aliases exist solely to increase code readability
@@ -103,38 +103,38 @@ using DlcNameValue = String;
 using DlcNameMap = Map<DlcIdKey, DlcNameValue>;
 
 struct App {
-    DlcNameMap dlcs;
+	DlcNameMap dlcs;
 
-    NLOHMANN_DEFINE_TYPE_INTRUSIVE_WITH_DEFAULT(App, dlcs) // NOLINT(misc-const-correctness)
+	NLOHMANN_DEFINE_TYPE_INTRUSIVE_WITH_DEFAULT(App, dlcs) // NOLINT(misc-const-correctness)
 };
 
 using AppDlcNameMap = Map<AppIdKey, App>;
 
 class DLC {
 private:
-    // These 2 names must match the property names from Steam API
-    String appid;
-    String name;
+	// These 2 names must match the property names from Steam API
+	String appid;
+	String name;
 public:
-    explicit DLC() = default;
+	explicit DLC() = default;
 
-    explicit DLC(String appid, String name) : appid{std::move(appid)}, name{std::move(name)} {}
+	explicit DLC(String appid, String name) : appid{std::move(appid)}, name{std::move(name)} {}
 
-    [[nodiscard]] String get_id_str() const {
-        return appid;
-    };
+	[[nodiscard]] String get_id_str() const {
+		return appid;
+	};
 
-    [[nodiscard]] uint32_t get_id() const {
-        return std::stoi(appid);
-    };
+	[[nodiscard]] uint32_t get_id() const {
+		return std::stoi(appid);
+	};
 
-    [[nodiscard]] String get_name() const {
-        return name;
-    };
+	[[nodiscard]] String get_name() const {
+		return name;
+	};
 
-    NLOHMANN_DEFINE_TYPE_INTRUSIVE(DLC, appid, name)
+	NLOHMANN_DEFINE_TYPE_INTRUSIVE(DLC, appid, name)
 
-    static Vector<DLC> get_dlcs_from_apps(const AppDlcNameMap& apps, AppId_t app_id);
+	static Vector<DLC> get_dlcs_from_apps(const AppDlcNameMap& apps, AppId_t app_id);
 
-    static DlcNameMap get_dlc_map_from_vector(const Vector<DLC>& vector);
+	static DlcNameMap get_dlc_map_from_vector(const Vector<DLC>& vector);
 };
