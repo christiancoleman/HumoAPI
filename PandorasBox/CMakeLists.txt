@@ -72,9 +72,6 @@ fetch_library(spdlog gabime/spdlog v1.11.0)
 ## Miniz - https://github.com/richgel999/miniz
 fetch_library(miniz richgel999/miniz 3.0.2)
 
-## WinReg - https://github.com/GiovanniDicanio/WinReg
-fetch_library(WinReg acidicoala/WinReg b86786c6845a4a03a2e66a456cd65ec77069a7c4)
-
 # Setup PandorasBox exports
 target_include_directories(
 	PandorasBox PUBLIC

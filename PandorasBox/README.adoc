@@ -18,7 +18,6 @@ This project makes use of the following libraries:
 * https://github.com/nlohmann/json[nlohmann JSON]
 * https://github.com/stevemk14ebr/PolyHook_2_0[PolyHook 2]
 * https://github.com/gabime/spdlog[spdlog]
-* https://github.com/acidicoala/WinReg[WinReg]
 
 == 📄 License
 

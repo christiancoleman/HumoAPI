@@ -17,7 +17,7 @@ namespace pandorasbox::loader {
 	/**
 	 * Key is undecorated name, value is decorated name, if `undecorate` is set
 	 */
-	PANDORASBOX_API(Map<String, String>) get_export_map(const HMODULE& library, bool undecorates) {
+	PANDORASBOX_API(Map<String, String>) get_export_map(const HMODULE& library, bool undecorate) {
 		// Adapted from: https://github.com/mborne/dll2def/blob/master/dll2def.cpp
 
 		auto exported_functions = Map<String, String>();

@@ -284,31 +284,49 @@ They will be added to the list of missing DLC IDs to facilitate config-less oper
 
 === 🚦 Requirements
 
-:fn-lower-ver: footnote:lower-versions[Older versions may be supported as well.]
+* Visual Studio 2022 or 2026 (Community, Professional, Enterprise, or Build Tools), with *Desktop development with C++* and a Windows SDK.
+* CMake 3.24+ for VS 2022, or https://cmake.org/cmake/help/latest/generator/Visual%20Studio%2018%202026.html[CMake 4.2+ for VS 2026]. The script prefers Visual Studio's bundled CMake; install the *C++ CMake tools for Windows* component, or put a compatible CMake on PATH.
+* Git on PATH and internet access for the pinned build dependencies.
+* Windows PowerShell 5.1 or PowerShell 7.
 
-* CMake v3.24 (Make sure that cmake is available from powershell)
-* Visual Studio 2022{fn-lower-ver}.
-* Tested on Windows 11 SDK (10.0.22621.0){fn-lower-ver}.
+=== Commands
 
-=== 👨‍💻 Commands
+Build and package both architectures using the newest supported installed Visual Studio:
 
-Build the project
-
+[source,powershell]
 ----
-.\build.ps1 <arch> <config>
+.\build.ps1 Both Release -Package
 ----
 
-where
+Running `.\build.ps1` also builds both architectures in Release mode, without creating a ZIP.
+The existing positional commands still work:
 
-[horizontal]
-arch::: `32` or `64`
-config::: `Debug` or `Release`
-
-For example:
-
+[source,powershell]
 ----
 .\build.ps1 32 Debug
+.\build.ps1 64 Release
 ----
+
+`Arch` accepts `32`, `64`, or `Both`. `Config` accepts `Debug`, `Release`, or `RelWithDebInfo`.
+Choose a specific installed Visual Studio version with `-VisualStudioVersion 2022` or `-VisualStudioVersion 2026` (default: `Auto`).
+The script detects C++ installations with `vswhere`, checks CMake's generator support, and stops immediately if configuration or compilation fails.
+No developer shell is required. The script explicitly selects Visual Studio even if `CMAKE_GENERATOR` is set to Ninja.
+
+[source,powershell]
+----
+.\build.ps1 Both Release -VisualStudioVersion 2022 -Package
+.\build.ps1 64 Release -CMakePath 'C:\Program Files\CMake\bin\cmake.exe'
+.\build.ps1 64 Debug -CMakeOptions '-DFETCHCONTENT_FULLY_DISCONNECTED=ON'
+----
+
+Pass multiple CMake cache options as a PowerShell string array with `-CMakeOptions @('-DNAME=value', '-DOTHER=value')`.
+The legacy `CMAKE_OPTIONS` environment variable is accepted as one cache option; use the array parameter for multiple options.
+
+Builds are kept in `build/vs<major>/<instance-id>/<arch>/<config>` so Visual Studio versions, installations, and architectures do not share a CMake cache.
+Existing `build/32` and `build/64` directories are preserved.
+`-Package` creates `build/packages/HumoAPI-vs<major>-<arch>-<config>.zip` containing only the DLLs just built, the default configuration, and this README.
+It also retains a fresh staging directory alongside the ZIP.
+The script can be called from any working directory and does not change the caller's location.
 
 == 📚 Open-Source libraries
 

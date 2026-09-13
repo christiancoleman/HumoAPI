@@ -6,6 +6,11 @@ set(BUILD_SHARED_LIBS OFF CACHE BOOL "Build DLL instead of static library")
 include(FetchContent)
 
 function(fetch_library LIB USER_REPO TAG)
+	# The pinned dependencies predate CMake 4, which removed policies older
+	# than 3.5. Limit this compatibility floor to dependency configuration.
+	if (CMAKE_VERSION VERSION_GREATER_EQUAL 4.0 AND NOT DEFINED CMAKE_POLICY_VERSION_MINIMUM)
+		set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
+	endif ()
 	FetchContent_Declare(${LIB} GIT_REPOSITORY "https://github.com/${USER_REPO}" GIT_TAG ${TAG})
 	FetchContent_MakeAvailable(${LIB})
 	target_link_libraries(${PROJECT_NAME} PUBLIC ${LIB})
